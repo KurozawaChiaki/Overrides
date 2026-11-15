@@ -261,7 +261,7 @@ function main(config) {
     autoGroup(
       '台湾节点',
       ICON + 'Taiwan.png',
-      '(?i)台|新北|彰化|TW|Taiwan'
+      '(?i)台|新北|彰化|(?:^|[^a-z])TW(?:[^a-z]|$)|Taiwan'
     ),
     autoGroup(
       '狮城节点',
