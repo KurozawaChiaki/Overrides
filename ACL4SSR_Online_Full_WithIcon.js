@@ -88,12 +88,13 @@ function main(config) {
       ]
     },
     {
-      name: 'OpenAi',
+      name: 'Antigravity',
       icon: ICON + 'Bot.png',
       type: 'select',
+      'include-all': true,
       proxies: [
-        '节点选择', '自动选择', 'AI-UNHK', '狮城节点', '台湾节点', '日本节点',
-        '美国节点', '韩国节点', '香港节点', '手动切换', 'DIRECT'
+        '香港节点', '节点选择', '自动选择', '狮城节点', '台湾节点', '日本节点',
+        '美国节点', '韩国节点', '手动切换', 'DIRECT'
       ]
     },
     {
@@ -288,7 +289,7 @@ function main(config) {
       'include-all': true,
       type: 'select',
       proxies: [
-        '节点选择', '手动切换', '自动选择', '电报消息', 'OpenAi', 'AI-UNHK',
+        '节点选择', '手动切换', '自动选择', '电报消息', 'Antigravity', 'AI-UNHK',
         '油管视频', '奈飞视频', '巴哈姆特', '哔哩哔哩', '国外媒体', '国内媒体',
         '谷歌FCM', '微软Bing', '微软云盘', '微软服务', '苹果服务', '游戏平台',
         '网易音乐', '全球直连', '广告拦截', '应用净化', '漏网之鱼',
@@ -350,14 +351,38 @@ function main(config) {
     'RULE-SET,BanProgramAD,应用净化',
     'RULE-SET,GoogleFCM,谷歌FCM',
     'RULE-SET,GoogleCN,全球直连',
+    // SteamPipe 下载优先直连，避免命中 Steam.list 或受「全球直连」手动切换影响。
+    'DOMAIN-SUFFIX,steamcontent.com,DIRECT',
+    'DOMAIN,steampipe.akamaized.net,DIRECT',
+    'DOMAIN,steampipe-kr.akamaized.net,DIRECT',
+    'DOMAIN,steampipe-partner.akamaized.net,DIRECT',
+    'DOMAIN,steampipe.steamcontent.tnkjmec.com,DIRECT',
+    'DOMAIN,dl.steam.clngaa.com,DIRECT',
+    'DOMAIN,dl.steam.ksyna.com,DIRECT',
+    'DOMAIN,st.dl.bscstorage.net,DIRECT',
+    'DOMAIN,st.dl.eccdnx.com,DIRECT',
+    'DOMAIN,st.dl.pinyuncloud.com,DIRECT',
+    'DOMAIN,xz.pphimalayanrt.com,DIRECT',
     'RULE-SET,SteamCN,全球直连',
+    // 商店、社区及页面静态资源独立于「游戏平台」的选择。
+    'DOMAIN-SUFFIX,store.steampowered.com,节点选择',
+    'DOMAIN-SUFFIX,steamcommunity.com,节点选择',
+    'DOMAIN-SUFFIX,steamstatic.com,节点选择',
+    'DOMAIN,steamstore-a.akamaihd.net,节点选择',
+    'DOMAIN,steamcommunity-a.akamaihd.net,节点选择',
+    // 优先于 AI.list 的 antigravity 关键字。共享的 Google API 按应用进程分流。
+    'DOMAIN-KEYWORD,antigravity,Antigravity',
+    'DOMAIN,daily-cloudcode-pa.googleapis.com,Antigravity',
+    'PROCESS-NAME,Antigravity.exe,Antigravity',
+    'PROCESS-PATH-REGEX,(?i)[\\\\/]antigravity( ide)?[\\\\/].*[\\\\/](language_server[^\\\\/]*|agy-desktop-helper)\\.exe$,Antigravity',
     'RULE-SET,AI-MIX,AI-UNHK',
     'RULE-SET,Bing,微软Bing',
     'RULE-SET,OneDrive,微软云盘',
     'RULE-SET,Microsoft,微软服务',
     'RULE-SET,Apple,苹果服务',
     'RULE-SET,Telegram,电报消息',
-    'RULE-SET,OpenAi,OpenAi',
+    // 保留 OpenAi.list 独有的匹配项，统一使用 AI-UNHK。
+    'RULE-SET,OpenAi,AI-UNHK',
     'RULE-SET,NetEaseMusic,网易音乐',
     'RULE-SET,Epic,游戏平台',
     'RULE-SET,Origin,游戏平台',
